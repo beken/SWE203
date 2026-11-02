@@ -30,6 +30,14 @@ public class GenreController:Controller
     public IActionResult DeleteConfirmed(int id)
     { 
         var genre = _context.Genres.Find(id);
+
+        // bool moviesExist = _context.Movies.Any(m => m.GenreId == id);
+        // if(moviesExist)
+        // {
+        //     TempData["ErrorMessage"] = "Cannot delete genre because there are movies associated with it.";
+        //     return RedirectToAction("List");
+        // }
+
         _context.Genres.Remove(genre);
         _context.SaveChanges();
         return RedirectToAction("List");

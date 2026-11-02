@@ -2,6 +2,10 @@
 
 <h1>Genre List</h1>
 
+    <div class="alert alert-danger">
+        @(TempData["ErrorMessage"] == null ? "" : TempData["ErrorMessage"])
+    </div>
+
 <table class="table">
     <thead>
         <tr>

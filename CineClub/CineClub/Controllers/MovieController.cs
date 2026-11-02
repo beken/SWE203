@@ -2,6 +2,7 @@ using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using CineClub.Models;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 
 namespace CineClub.Controllers;
 
@@ -21,7 +22,7 @@ public class MovieController : Controller
 
     public IActionResult List()
     {
-        var movies = _context.Movies.ToList();
+        var movies = _context.Movies.Include(m => m.Genre).ToList();
         return View(movies);
     }
 
@@ -82,6 +83,10 @@ public class MovieController : Controller
         {
             return NotFound();
         }
+        _context.Entry(movie)
+                .Reference(m => m.Genre)
+                .Load();
+
         return View(movie);
     }
     [HttpPost]

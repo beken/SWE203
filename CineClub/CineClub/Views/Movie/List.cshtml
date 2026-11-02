@@ -7,6 +7,8 @@
         <tr>
             <th>Title</th>
             <th>Release Year</th>
+            <th>Genre</th>
+            <th>Actions</th>
         </tr>
     </thead>
     <tbody>
@@ -15,10 +17,9 @@
             <tr>
                 <td>@movie.Title</td>
                 <td>@movie.ReleaseYear</td>
+                <td>@(movie.Genre?.Name ?? "No Genre")</td>
                 <td>
                     <a asp-action="Edit" asp-route-id="@movie.Id" class="btn btn-primary">Edit</a>
-                </td>
-                <td>
                     <a asp-action="Delete" asp-route-id="@movie.Id" class="btn btn-primary">Delete</a>
                 </td>
             </tr>

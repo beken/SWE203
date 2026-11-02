@@ -9,8 +9,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace CineClub.Migrations
 {
     [DbContext(typeof(CineClubDbContext))]
-    [Migration("20261026114016_GenreAddition")]
-    partial class GenreAddition
+    [Migration("20261102101437_Initial")]
+    partial class Initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

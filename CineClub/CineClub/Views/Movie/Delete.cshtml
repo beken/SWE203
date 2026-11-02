@@ -1,6 +1,7 @@
 @model CineClub.Models.Movie
 
 <h3>Are you sure to delete this movie?</h3>
+@Model.Title - @Model.ReleaseYear - @Model.Genre.Name
 
 <form asp-action="Delete" method="post">
     <input type="hidden" asp-for="Id" />

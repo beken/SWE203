@@ -44,6 +44,11 @@ namespace CineClub.Migrations
                         {
                             Id = 3,
                             Name = "Action"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Sci-Fi"
                         });
                 });
 
@@ -53,7 +58,7 @@ namespace CineClub.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("GenreId")
+                    b.Property<int?>("GenreId")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("ReleaseYear")
@@ -73,7 +78,7 @@ namespace CineClub.Migrations
                         new
                         {
                             Id = 1,
-                            GenreId = 1,
+                            GenreId = 2,
                             ReleaseYear = 1994,
                             Title = "The Shawshank Redemption"
                         },
@@ -90,6 +95,111 @@ namespace CineClub.Migrations
                             GenreId = 3,
                             ReleaseYear = 2008,
                             Title = "The Dark Knight"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            GenreId = 2,
+                            ReleaseYear = 1994,
+                            Title = "Forrest Gump"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            GenreId = 2,
+                            ReleaseYear = 1999,
+                            Title = "Fight Club"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            GenreId = 2,
+                            ReleaseYear = 2019,
+                            Title = "Parasite"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            GenreId = 1,
+                            ReleaseYear = 2014,
+                            Title = "The Grand Budapest Hotel"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            GenreId = 1,
+                            ReleaseYear = 2007,
+                            Title = "Superbad"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            GenreId = 1,
+                            ReleaseYear = 2011,
+                            Title = "The Intouchables"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            GenreId = 1,
+                            ReleaseYear = 1993,
+                            Title = "Groundhog Day"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            GenreId = 3,
+                            ReleaseYear = 2000,
+                            Title = "Gladiator"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            GenreId = 3,
+                            ReleaseYear = 2015,
+                            Title = "Mad Max: Fury Road"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            GenreId = 3,
+                            ReleaseYear = 2014,
+                            Title = "John Wick"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            GenreId = 4,
+                            ReleaseYear = 2010,
+                            Title = "Inception"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            GenreId = 4,
+                            ReleaseYear = 2014,
+                            Title = "Interstellar"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            GenreId = 4,
+                            ReleaseYear = 1999,
+                            Title = "The Matrix"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            GenreId = 4,
+                            ReleaseYear = 2017,
+                            Title = "Blade Runner 2049"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            GenreId = 4,
+                            ReleaseYear = 2016,
+                            Title = "Arrival"
                         });
                 });
 
@@ -98,8 +208,7 @@ namespace CineClub.Migrations
                     b.HasOne("CineClub.Models.Genre", "Genre")
                         .WithMany("Movies")
                         .HasForeignKey("GenreId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Genre");
                 });
