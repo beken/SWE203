@@ -2,13 +2,40 @@
 
 <h1>Movie List</h1>
 
+<form asp-action="List" method="get" class="form-inline mb-3">
+    <div class="form-group mr-2">
+        <input type="text" value="@ViewData["CurrentFilter"]" name="searchString" placeholder="Search by title..." class="form-control" />
+    </div>
+    <div class="form-group mr-2">
+    <select name="genreId" asp-items="ViewBag.Genres" class="form-control mr-2">
+        <option value="">All Genres</option>
+    </select>
+    </div>
+    <div class="form-group mr-2">
+    <button type="submit" class="btn btn-primary">Search</button>
+    <a asp-action="List" class="btn btn-secondary ml-2">Clear</a>
+        </div>
+</form>
+
 <table class="table">
     <thead>
         <tr>
-            <th>Title</th>
-            <th>Release Year</th>
-            <th>Genre</th>
-            <th>Actions</th>
+            <th>
+                <a asp-action="List" asp-route-sortOrder="@ViewData["TitleSort"]"
+                asp-route-searchString="@ViewData["CurrentSearch"]"
+                asp-route-genreId="@ViewData["CurrentGenre"]">Title</a>
+            </th>
+            <th>
+                <a asp-action="List" asp-route-sortOrder="@ViewData["YearSort"]"
+                asp-route-searchString="@ViewData["CurrentSearch"]"
+                asp-route-genreId="@ViewData["CurrentGenre"]">Release Year</a>
+            </th>
+            <th>
+                <a asp-action="List" asp-route-sortOrder="@ViewData["GenreSort"]"
+                asp-route-searchString="@ViewData["CurrentSearch"]"
+                asp-route-genreId="@ViewData["CurrentGenre"]">Genre</a>
+            </th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -26,3 +53,30 @@
         }
     </tbody>
 </table>
+
+
+@{
+    int currentPage = (int)ViewData["Page"];
+    int totalPages =  (int)ViewData["TotalPages"];
+}
+<nav>
+    <ul class="pagination">
+        <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
+            <a class="page-link" asp-action="List"
+               asp-route-page="@(currentPage - 1)"
+               asp-route-searchString="@ViewData["CurrentSearch"]"
+               asp-route-genreId="@ViewData["CurrentGenre"]"
+               asp-route-sortOrder="@ViewData["CurrentSort"]">Previous</a>
+        </li>
+        <li class="page-item disabled">
+            <span class="page-link">Page @currentPage of @totalPages</span>
+        </li>
+        <li class="page-item @(currentPage >= totalPages ? "disabled" : "")">
+            <a class="page-link" asp-action="List"
+               asp-route-page="@(currentPage + 1)"
+               asp-route-searchString="@ViewData["CurrentSearch"]"
+               asp-route-genreId="@ViewData["CurrentGenre"]"
+               asp-route-sortOrder="@ViewData["CurrentSort"]">Next</a>
+        </li>
+    </ul>
+</nav>

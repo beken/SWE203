@@ -1,14 +1,23 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using CineClub.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace CineClub.Controllers;
 
 public class HomeController : Controller
 {
+    private readonly CineClubDbContext _context;
+
+    public HomeController(CineClubDbContext context)
+    {
+        _context = context;
+    }
     public IActionResult Index()
     {
-        return View();
+        var movies = _context.Movies.Include(m => m.Genre)
+        .Where(m => m.ReleaseYear >= 2015).ToList();
+        return View(movies);
     }
 
     public IActionResult Privacy()

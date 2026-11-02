@@ -20,10 +20,45 @@ public class MovieController : Controller
         return View();
     }
 
-    public IActionResult List()
-    {
-        var movies = _context.Movies.Include(m => m.Genre).ToList();
-        return View(movies);
+    public IActionResult List(string searchString, int? genreId, string? sortOrder, int page = 1)
+    {   
+        IQueryable<Movie> query = _context.Movies.Include(m => m.Genre);
+
+        // filter by title & genre
+        if (!string.IsNullOrEmpty(searchString))                         
+            query = query.Where(m => m.Title.Contains(searchString));
+        if (genreId.HasValue)
+            query = query.Where(m => m.GenreId == genreId.Value);
+
+         // sorting
+        query = sortOrder switch
+        {
+            "title_desc" => query.OrderByDescending(m => m.Title),
+            "year"       => query.OrderBy(m => m.ReleaseYear),
+            "year_desc"  => query.OrderByDescending(m => m.ReleaseYear),
+            "genre"      => query.OrderBy(m => m.Genre.Name).ThenBy(m => m.Title),
+            "genre_desc" => query.OrderByDescending(m => m.Genre.Name).ThenBy(m => m.Title),
+            _            => query.OrderBy(m => m.Title)      // default: title ascending
+        };
+
+        // paging
+        int pageSize = 5;
+        int totalCount = query.Count();         // total filtered movies
+        int totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+
+        query = query
+            .Skip((page - 1) * pageSize)   // skip previous pages
+            .Take(pageSize);             // take one page
+            
+        ViewData["Page"] = page;
+        ViewData["TotalPages"] = totalPages;
+        ViewData["TitleSort"] = string.IsNullOrEmpty(sortOrder) ? "title_desc" : "";
+        ViewData["YearSort"]  = sortOrder == "year"  ? "year_desc"  : "year";
+        ViewData["GenreSort"] = sortOrder == "genre" ? "genre_desc" : "genre";
+        ViewData["CurrentFilter"] = searchString;
+        ViewData["CurrentGenreId"] = genreId;
+        ViewBag.Genres = new SelectList(_context.Genres.ToList(), "Id", "Name");
+        return View(query.ToList());
     }
 
     [HttpGet]
@@ -39,13 +74,11 @@ public class MovieController : Controller
 
     [HttpPost]
     public IActionResult Create(Movie movie)
-    {
-        
+    {   
         ViewBag.Genres = 
         new SelectList(
             _context.Genres.ToList(), 
             "Id", "Name");
-
 
         _context.Movies.Add(movie);  
         _context.SaveChanges(); 
@@ -60,6 +93,10 @@ public class MovieController : Controller
         {
             return NotFound();
         }
+        ViewBag.GenreId = new SelectList(
+            _context.Genres.ToList(), 
+            "Id", "Name", movie.GenreId);
+
         return View(movie);
     }
 
@@ -67,9 +104,14 @@ public class MovieController : Controller
     public IActionResult Edit(Movie movie)
     {
         var existingMovie = _context.Movies.Find(movie.Id);
-        if (existingMovie != null)
-            existingMovie.Title = movie.Title;
-        
+        if (existingMovie == null)
+        {
+            return NotFound();
+        }
+        existingMovie.Title = movie.Title;
+        existingMovie.ReleaseYear = movie.ReleaseYear;
+        existingMovie.GenreId = movie.GenreId;
+
         //_context.Movies.Update(movie);
         _context.SaveChanges();
         return RedirectToAction("List");

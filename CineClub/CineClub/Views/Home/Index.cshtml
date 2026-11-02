@@ -1,8 +1,12 @@
-﻿@{
+﻿@model List<CineClub.Models.Movie>
+
+@{
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+@foreach (var movie in Model)
+{
+            <h5 class="card-title">@movie.Title</h5>
+            <p class="card-text">Release Year: @movie.ReleaseYear</p>
+            <p class="card-text">Genre: @(movie.Genre?.Name ?? "No Genre")</p>
+}
