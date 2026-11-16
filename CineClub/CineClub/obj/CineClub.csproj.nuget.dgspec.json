@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/SWE203/CineClub/CineClub/CineClub.csproj": {}
+    "/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/CineClub.csproj": {}
   },
   "projects": {
-    "/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/SWE203/CineClub/CineClub/CineClub.csproj": {
+    "/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/CineClub.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/SWE203/CineClub/CineClub/CineClub.csproj",
+        "projectUniqueName": "/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/CineClub.csproj",
         "projectName": "CineClub",
-        "projectPath": "/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/SWE203/CineClub/CineClub/CineClub.csproj",
+        "projectPath": "/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/CineClub.csproj",
         "packagesPath": "/Users/beyzaeken/.nuget/packages/",
-        "outputPath": "/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/SWE203/CineClub/CineClub/obj/",
+        "outputPath": "/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/Users/beyzaeken/.nuget/NuGet/NuGet.Config"
@@ -46,6 +46,14 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "dependencies": {
+            "MailKit": {
+              "target": "Package",
+              "version": "[5.0.0, )"
+            },
+            "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[10.0.0, )"
+            },
             "Microsoft.EntityFrameworkCore.Design": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "suppressParent": "All",

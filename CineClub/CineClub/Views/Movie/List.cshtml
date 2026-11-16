@@ -1,20 +1,23 @@
 @model List<CineClub.Models.Movie>
 
-<h1>Movie List</h1>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Movie List</h1>
+    <a asp-action="Create" asp-controller="Movie" class="btn btn-primary mb-3"> + Add New Movie</a>
+</div>
 
-<form asp-action="List" method="get" class="form-inline mb-3">
-    <div class="form-group mr-2">
+<form asp-action="List" method="get" class="mb-4">
+    <div class="mb-3">
         <input type="text" value="@ViewData["CurrentFilter"]" name="searchString" placeholder="Search by title..." class="form-control" />
     </div>
-    <div class="form-group mr-2">
-    <select name="genreId" asp-items="ViewBag.Genres" class="form-control mr-2">
-        <option value="">All Genres</option>
-    </select>
+    <div class="mb-3">
+        <select name="genreId" asp-items="ViewBag.Genres" class="form-select">
+            <option value="">All Genres</option>
+        </select>
     </div>
-    <div class="form-group mr-2">
-    <button type="submit" class="btn btn-primary">Search</button>
-    <a asp-action="List" class="btn btn-secondary ml-2">Clear</a>
-        </div>
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a asp-action="List" class="btn btn-secondary">Clear</a>
+    </div>
 </form>
 
 <table class="table">
@@ -45,10 +48,13 @@
                 <td>@movie.Title</td>
                 <td>@movie.ReleaseYear</td>
                 <td>@(movie.Genre?.Name ?? "No Genre")</td>
-                <td>
-                    <a asp-action="Edit" asp-route-id="@movie.Id" class="btn btn-primary">Edit</a>
-                    <a asp-action="Delete" asp-route-id="@movie.Id" class="btn btn-primary">Delete</a>
-                </td>
+                @if(User.IsInRole("Admin"))
+                {
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@movie.Id" class="btn btn-primary">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@movie.Id" class="btn btn-primary">Delete</a>
+                    </td>
+                }
             </tr>
         }
     </tbody>

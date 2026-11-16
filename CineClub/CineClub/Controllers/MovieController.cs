@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using CineClub.Models;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CineClub.Controllers;
 
@@ -17,7 +18,7 @@ public class MovieController : Controller
 
     public IActionResult Index()
     {
-        return View();
+        return RedirectToAction("List");
     }
 
     public IActionResult List(string searchString, int? genreId, string? sortOrder, int page = 1)
@@ -62,6 +63,7 @@ public class MovieController : Controller
     }
 
     [HttpGet]
+    [Authorize(Roles = "Admin")]
     public IActionResult Create()
     {
         ViewBag.Genres = 
@@ -73,6 +75,7 @@ public class MovieController : Controller
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public IActionResult Create(Movie movie)
     {   
         ViewBag.Genres = 
@@ -86,6 +89,7 @@ public class MovieController : Controller
     }
 
     [HttpGet]
+    [Authorize(Roles = "Admin")]
     public IActionResult Edit(int id)
     {
         var movie = _context.Movies.Find(id);
@@ -101,6 +105,7 @@ public class MovieController : Controller
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public IActionResult Edit(Movie movie)
     {
         var existingMovie = _context.Movies.Find(movie.Id);
@@ -118,6 +123,7 @@ public class MovieController : Controller
     }
 
     [HttpGet]
+    [Authorize(Roles = "Admin")]
     public IActionResult Delete(int id)
     {
         var movie = _context.Movies.Find(id);
@@ -133,6 +139,7 @@ public class MovieController : Controller
     }
     [HttpPost]
     [ActionName("Delete")]
+    [Authorize(Roles = "Admin")]
     public IActionResult DeleteConfirmed(int id)
     { 
         var movie = _context.Movies.Find(id);

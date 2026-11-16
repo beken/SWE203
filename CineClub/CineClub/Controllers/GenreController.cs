@@ -2,9 +2,11 @@ using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using CineClub.Models;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CineClub.Controllers;
 
+[Authorize(Roles = "Admin")]
 public class GenreController:Controller
 {
     private readonly CineClubDbContext _context;
@@ -14,11 +16,14 @@ public class GenreController:Controller
         _context = context;
     }
 
+   [AllowAnonymous]
      public IActionResult Index()
     {
-        return View();
+        //return View();
+        return RedirectToAction("List");
     }
 
+    [AllowAnonymous]
     public IActionResult List()
     {
         var genres = _context.Genres.ToList();

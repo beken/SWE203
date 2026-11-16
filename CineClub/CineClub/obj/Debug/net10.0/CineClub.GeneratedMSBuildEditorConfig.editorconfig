@@ -20,69 +20,85 @@ build_property.TargetFrameworkVersion = v10.0
 build_property.EntryPointFilePath = 
 build_property.RootNamespace = CineClub
 build_property.RootNamespace = CineClub
-build_property.ProjectDir = /Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/SWE203/CineClub/CineClub/
+build_property.ProjectDir = /Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 10.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = /Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/SWE203/CineClub/CineClub
+build_property.MSBuildProjectDirectory = /Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/SWE203/CineClub/CineClub/Views/Genre/Index.cshtml]
+[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/Views/Account/AccessDenied.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWNjb3VudC9BY2Nlc3NEZW5pZWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWNjb3VudC9Mb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/Views/Account/Register.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWNjb3VudC9SZWdpc3Rlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/Views/Account/RegisterSuccess.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWNjb3VudC9SZWdpc3RlclN1Y2Nlc3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/Views/Genre/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvR2VucmUvSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/SWE203/CineClub/CineClub/Views/Genre/List.cshtml]
+[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/Views/Genre/List.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvR2VucmUvTGlzdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/SWE203/CineClub/CineClub/Views/Home/Index.cshtml]
+[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9JbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/SWE203/CineClub/CineClub/Views/Home/Privacy.cshtml]
+[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvSG9tZS9Qcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/SWE203/CineClub/CineClub/Views/Movie/Create.cshtml]
+[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/Views/Movie/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTW92aWUvQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/SWE203/CineClub/CineClub/Views/Movie/Delete.cshtml]
+[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/Views/Movie/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTW92aWUvRGVsZXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/SWE203/CineClub/CineClub/Views/Movie/Edit.cshtml]
+[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/Views/Movie/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTW92aWUvRWRpdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/SWE203/CineClub/CineClub/Views/Movie/Index.cshtml]
+[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/Views/Movie/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTW92aWUvSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/SWE203/CineClub/CineClub/Views/Movie/List.cshtml]
+[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/Views/Movie/List.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvTW92aWUvTGlzdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/SWE203/CineClub/CineClub/Views/Shared/Error.cshtml]
+[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL0Vycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/SWE203/CineClub/CineClub/Views/Shared/_ValidationScriptsPartial.cshtml]
+[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/SWE203/CineClub/CineClub/Views/_ViewImports.cshtml]
+[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/SWE203/CineClub/CineClub/Views/_ViewStart.cshtml]
+[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/SWE203/CineClub/CineClub/Views/Shared/_Layout.cshtml]
+[/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-mwpws1yybj

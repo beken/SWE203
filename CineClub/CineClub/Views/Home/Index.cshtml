@@ -1,12 +1,27 @@
-﻿@model List<CineClub.Models.Movie>
+﻿
+@model List<CineClub.Models.Movie>
 
 @{
     ViewData["Title"] = "Home Page";
 }
 
-@foreach (var movie in Model)
-{
-            <h5 class="card-title">@movie.Title</h5>
-            <p class="card-text">Release Year: @movie.ReleaseYear</p>
-            <p class="card-text">Genre: @(movie.Genre?.Name ?? "No Genre")</p>
-}
+<h2 class="mb-4">Latest Movies</h2>
+
+<div class="row">
+    @foreach (var movie in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">@movie.Title</h5>
+                    <p class="card-text">
+                        Release Year: @movie.ReleaseYear
+                    </p>
+                    <p class="card-text">
+                        Genre: @(movie.Genre?.Name ?? "No Genre")
+                    </p>
+                </div>
+            </div>
+        </div>
+    }
+</div>

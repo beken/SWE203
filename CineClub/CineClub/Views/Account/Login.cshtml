@@ -1,0 +1,35 @@
+
+@model CineClub.ViewModels.LoginViewModel
+
+
+<h2 class="mb-4">Login</h2>
+
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="form-check mb-3">
+                <input asp-for="RememberMe" class="form-check-input"/>
+                <label asp-for="RememberMe" class="form-check-label"></label>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="UserName" class="form-label"></label>
+                <input asp-for="UserName" class="form-control" />
+                <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <input asp-for="Password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Login
+            </button>
+        </form>
+    </div>
+</div>

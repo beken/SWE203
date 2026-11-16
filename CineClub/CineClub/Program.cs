@@ -1,4 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
+using CineClub.Data;
+using CineClub.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,6 +11,33 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<CineClubDbContext>(options =>
     options.UseSqlite(
         builder.Configuration.GetConnectionString("CineClubDbContext")));
+
+builder.Services.AddDbContext<CineClubIdentityDbContext>(options =>
+    options.UseSqlite(
+        builder.Configuration.GetConnectionString("IdentityDbConnection")));
+
+builder.Services.AddIdentity<IdentityUser, IdentityRole>()
+    .AddEntityFrameworkStores<CineClubIdentityDbContext>()
+    .AddDefaultTokenProviders();
+
+builder.Services.ConfigureApplicationCookie(options =>
+{   
+    options.LoginPath = "/Account/Login";
+    options.AccessDeniedPath = "/Account/AccessDenied";
+    options.ExpireTimeSpan = TimeSpan.FromDays(7);
+});
+
+builder.Services.Configure<IdentityOptions>(options =>
+{
+    options.Password.RequireDigit = false;
+    options.Password.RequireLowercase = false;
+    options.Password.RequireUppercase = false;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequiredLength = 1; 
+    options.Password.RequiredUniqueChars = 0;
+});
+
+builder.Services.AddTransient<EmailSender>();
 
 var app = builder.Build();
 
@@ -22,7 +52,9 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
+
 
 app.MapStaticAssets();
 
@@ -31,5 +63,5 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
-
+SeedIdentityData.EnsurePopulated(app);
 app.Run();

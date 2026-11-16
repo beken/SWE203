@@ -2,9 +2,12 @@
 
 <h1>Genre List</h1>
 
+@if (TempData["ErrorMessage"] != null)
+{
     <div class="alert alert-danger">
-        @(TempData["ErrorMessage"] == null ? "" : TempData["ErrorMessage"])
+        @TempData["ErrorMessage"]
     </div>
+}
 
 <table class="table">
     <thead>
@@ -17,9 +20,12 @@
         {
             <tr>
                 <td>@genre.Name</td>
-                <td>
-                    <a asp-action="Delete" asp-route-id="@genre.Id" class="btn btn-primary">Delete</a>
-                </td>
+                @if(User.IsInRole("Admin"))
+                { 
+                    <td>
+                        <a asp-action="Delete" asp-route-id="@genre.Id" class="btn btn-primary">Delete</a>
+                    </td>
+                }
             </tr>
         }
     </tbody>
