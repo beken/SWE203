@@ -2576,11 +2576,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/CineClub.csproj",
+      "projectUniqueName": "/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week10/CineClub/CineClub.csproj",
       "projectName": "CineClub",
-      "projectPath": "/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/CineClub.csproj",
+      "projectPath": "/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week10/CineClub/CineClub.csproj",
       "packagesPath": "/Users/beyzaeken/.nuget/packages/",
-      "outputPath": "/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/obj/",
+      "outputPath": "/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week10/CineClub/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/beyzaeken/.nuget/NuGet/NuGet.Config"

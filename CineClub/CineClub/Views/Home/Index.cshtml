@@ -13,12 +13,16 @@
         <div class="col-md-4 mb-4">
             <div class="card h-100 shadow-sm">
                 <div class="card-body">
-                    <h5 class="card-title">@movie.Title</h5>
+                    @*<h5 class="card-title">@movie.Title</h5>*@
+                    <h5 class="card-title">
+                        <a asp-controller="Movie" asp-action="Details" asp-route-id="@movie.Id"
+                        class="stretched-link text-decoration-none text-dark">@movie.Title</a>
+                    </h5>
                     <p class="card-text">
                         Release Year: @movie.ReleaseYear
                     </p>
                     <p class="card-text">
-                        Genre: @(movie.Genre?.Name ?? "No Genre")
+                        Genres: @string.Join(", ", movie.Genres.Select(g => g.Name))
                     </p>
                 </div>
             </div>

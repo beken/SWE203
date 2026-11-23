@@ -1,0 +1,22 @@
+@model IEnumerable<System.Security.Claims.Claim>
+
+<h1>My Claims</h1>
+<p>GetUserId(User): <strong>@ViewBag.UserId</strong></p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Type</th>
+            <th>Value</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var claim in Model)
+        {
+            <tr>
+                <td>@claim.Type</td>
+                <td>@claim.Value</td>
+            </tr>
+        }
+    </tbody>
+</table>

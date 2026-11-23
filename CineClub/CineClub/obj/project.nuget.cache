@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "KHlImazGdBU=",
+  "dgSpecHash": "zsC1yk3mEVY=",
   "success": true,
-  "projectFilePath": "/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week9/CineClub/CineClub/CineClub.csproj",
+  "projectFilePath": "/Users/beyzaeken/Documents/Dersler/SWE 203 - Web Programming/NetProjects/Fall26-Local/Week10/CineClub/CineClub.csproj",
   "expectedPackageFiles": [
     "/Users/beyzaeken/.nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg.sha512",
     "/Users/beyzaeken/.nuget/packages/mailkit/5.0.0/mailkit.5.0.0.nupkg.sha512",

@@ -1,0 +1,37 @@
+{
+  "password": "Password123!",
+  "users": [
+    {
+      "userName": "alice",
+      "email": "alice@cineclub.com"
+    },
+    {
+      "userName": "bob",
+      "email": "bob@cineclub.com"
+    },
+    {
+      "userName": "carol",
+      "email": "carol@cineclub.com"
+    },
+    {
+      "userName": "deniz",
+      "email": "deniz@cineclub.com"
+    },
+    {
+      "userName": "elif",
+      "email": "elif@cineclub.com"
+    },
+    {
+      "userName": "emre",
+      "email": "emre@cineclub.com"
+    },
+    {
+      "userName": "mert",
+      "email": "mert@cineclub.com"
+    },
+    {
+      "userName": "zeynep",
+      "email": "zeynep@cineclub.com"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+@model CineClub.ViewModels.CriticStatsViewModel
+
+<h1>Critics' Corner</h1>
+<p class="text-muted">Your review statistics</p>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card card-body text-center">
+            <div class="text-muted">My reviews</div>
+            <div class="fs-2">@Model.ReviewCount</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-body text-center">
+            <div class="text-muted">My average</div>
+            <div class="fs-2">@Model.MyAverage.ToString("0.0")</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-body text-center">
+            <div class="text-muted">All users' average</div>
+            <div class="fs-2">@Model.OverallAverage.ToString("0.0")</div>
+        </div>
+    </div>
+</div>
+
+<p>
+    @(Model.MyAverage > Model.OverallAverage
+        ? "You rate movies higher than other users."
+        : "You are a stricter critic than other users.")
+</p>
+
+<h4>My ratings per genre</h4>
+<table class="table">
+    <thead>
+        <tr><th>Genre</th><th>Reviews</th><th>Average</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var g in Model.Genres)
+        {
+            <tr>
+                <td>@g.Genre</td>
+                <td>@g.Count</td>
+                <td>@g.Average.ToString("0.0")</td>
+            </tr>
+        }
+    </tbody>
+</table>

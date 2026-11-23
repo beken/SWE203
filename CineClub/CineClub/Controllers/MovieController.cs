@@ -1,9 +1,8 @@
-using System.Diagnostics;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using CineClub.Models;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Authorization;
+using CineClub.Models;
 
 namespace CineClub.Controllers;
 
@@ -21,131 +20,130 @@ public class MovieController : Controller
         return RedirectToAction("List");
     }
 
-    public IActionResult List(string searchString, int? genreId, string? sortOrder, int page = 1)
-    {   
-        IQueryable<Movie> query = _context.Movies.Include(m => m.Genre);
+    public async Task<IActionResult> List(string? searchString, int[] genreIds, string? sortOrder, int page = 1)
+    {
+        IQueryable<Movie> query = _context.Movies.Include(m => m.Genres);
 
-        // filter by title & genre
-        if (!string.IsNullOrEmpty(searchString))                         
-            query = query.Where(m => m.Title.Contains(searchString));
-        if (genreId.HasValue)
-            query = query.Where(m => m.GenreId == genreId.Value);
+        // filtering
+        if (!string.IsNullOrEmpty(searchString))
+            query = query.Where(m => EF.Functions.Like(m.Title, $"%{searchString}%"));
 
-         // sorting
+        // one of the movie's genres is in the selected list
+        if (genreIds.Length > 0)
+            query = query.Where(m => m.Genres.Any(g => genreIds.Contains(g.Id)));
+
+        // sorting (no genre sort: a movie can have several genres)
         query = sortOrder switch
         {
             "title_desc" => query.OrderByDescending(m => m.Title),
             "year"       => query.OrderBy(m => m.ReleaseYear),
             "year_desc"  => query.OrderByDescending(m => m.ReleaseYear),
-            "genre"      => query.OrderBy(m => m.Genre.Name).ThenBy(m => m.Title),
-            "genre_desc" => query.OrderByDescending(m => m.Genre.Name).ThenBy(m => m.Title),
-            _            => query.OrderBy(m => m.Title)      // default: title ascending
+            _            => query.OrderBy(m => m.Title)
         };
 
         // paging
         int pageSize = 5;
-        int totalCount = query.Count();         // total filtered movies
+        int totalCount = await query.CountAsync();
         int totalPages = (int)Math.Ceiling(totalCount / (double)pageSize);
+        query = query.Skip((page - 1) * pageSize).Take(pageSize);
 
-        query = query
-            .Skip((page - 1) * pageSize)   // skip previous pages
-            .Take(pageSize);             // take one page
-            
         ViewData["Page"] = page;
         ViewData["TotalPages"] = totalPages;
         ViewData["TitleSort"] = string.IsNullOrEmpty(sortOrder) ? "title_desc" : "";
-        ViewData["YearSort"]  = sortOrder == "year"  ? "year_desc"  : "year";
-        ViewData["GenreSort"] = sortOrder == "genre" ? "genre_desc" : "genre";
-        ViewData["CurrentFilter"] = searchString;
-        ViewData["CurrentGenreId"] = genreId;
-        ViewBag.Genres = new SelectList(_context.Genres.ToList(), "Id", "Name");
-        return View(query.ToList());
+        ViewData["YearSort"] = sortOrder == "year" ? "year_desc" : "year";
+        ViewData["CurrentSearch"] = searchString;
+        ViewData["CurrentGenres"] = genreIds;
+        ViewData["CurrentSort"] = sortOrder;
+        ViewBag.Genres = new MultiSelectList(await _context.Genres.OrderBy(g => g.Name).ToListAsync(), "Id", "Name", genreIds);
+
+        return View(await query.ToListAsync());
+    }
+    public async Task<IActionResult> Details(int id)
+    {
+        var movie = await _context.Movies
+            .Include(m => m.Genres)
+            .Include(m => m.Reviews)
+            .FirstOrDefaultAsync(m => m.Id == id);
+
+        if (movie == null) return NotFound();
+        return View(movie);
     }
 
     [HttpGet]
-    [Authorize(Roles = "Admin")]
-    public IActionResult Create()
+    [Authorize(Policy = "AdminOnly")]
+    public async Task<IActionResult> Create()
     {
-        ViewBag.Genres = 
-        new SelectList(
-            _context.Genres.ToList(), 
-            "Id", "Name");
-
+        ViewBag.Genres = new MultiSelectList(await _context.Genres.ToListAsync(), "Id", "Name");
         return View();
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin")]
-    public IActionResult Create(Movie movie)
-    {   
-        ViewBag.Genres = 
-        new SelectList(
-            _context.Genres.ToList(), 
-            "Id", "Name");
+    [Authorize(Policy = "AdminOnly")]
+    public async Task<IActionResult> Create(Movie movie, int[] genreIds)
+    {
+        movie.Genres = await _context.Genres.Where(g => genreIds.Contains(g.Id)).ToListAsync();
 
-        _context.Movies.Add(movie);  
-        _context.SaveChanges(); 
+        _context.Movies.Add(movie);
+        await _context.SaveChangesAsync();
         return RedirectToAction("List");
     }
 
     [HttpGet]
-    [Authorize(Roles = "Admin")]
-    public IActionResult Edit(int id)
+    [Authorize(Policy = "AdminOnly")]
+    public async Task<IActionResult> Edit(int id)
     {
-        var movie = _context.Movies.Find(id);
+        var movie = await _context.Movies.Include(m => m.Genres).FirstOrDefaultAsync(m => m.Id == id);
         if (movie == null)
-        {
             return NotFound();
-        }
-        ViewBag.GenreId = new SelectList(
-            _context.Genres.ToList(), 
-            "Id", "Name", movie.GenreId);
 
+        ViewBag.Genres = new MultiSelectList(await _context.Genres.ToListAsync(), "Id", "Name",
+                                             movie.Genres.Select(g => g.Id));   // selected genres
         return View(movie);
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin")]
-    public IActionResult Edit(Movie movie)
+    [Authorize(Policy = "AdminOnly")]
+    public async Task<IActionResult> Edit(Movie movie, int[] genreIds)
     {
-        var existingMovie = _context.Movies.Find(movie.Id);
+        var existingMovie = await _context.Movies.Include(m => m.Genres).FirstOrDefaultAsync(m => m.Id == movie.Id);
         if (existingMovie == null)
-        {
             return NotFound();
-        }
-        existingMovie.Title = movie.Title;
-        existingMovie.ReleaseYear = movie.ReleaseYear;
-        existingMovie.GenreId = movie.GenreId;
 
-        //_context.Movies.Update(movie);
-        _context.SaveChanges();
+        existingMovie.Title = movie.Title;
+        existingMovie.Description = movie.Description;
+        existingMovie.ReleaseYear = movie.ReleaseYear;
+
+        existingMovie.Genres.Clear();                    // EF deletes old MovieGenre rows
+        existingMovie.Genres.AddRange(await _context.Genres
+            .Where(g => genreIds.Contains(g.Id)).ToListAsync());   // EF inserts new rows
+
+        await _context.SaveChangesAsync();
         return RedirectToAction("List");
     }
 
     [HttpGet]
-    [Authorize(Roles = "Admin")]
-    public IActionResult Delete(int id)
+    [Authorize(Policy = "AdminOnly")]
+    public async Task<IActionResult> Delete(int id)
     {
-        var movie = _context.Movies.Find(id);
+        var movie = await _context.Movies.FindAsync(id);
         if (movie == null)
-        {
             return NotFound();
-        }
-        _context.Entry(movie)
-                .Reference(m => m.Genre)
-                .Load();
 
+        await _context.Entry(movie).Collection(m => m.Genres).LoadAsync();   // explicit loading
         return View(movie);
     }
+
     [HttpPost]
     [ActionName("Delete")]
-    [Authorize(Roles = "Admin")]
-    public IActionResult DeleteConfirmed(int id)
-    { 
-        var movie = _context.Movies.Find(id);
-        _context.Movies.Remove(movie);
-        _context.SaveChanges();
+    [Authorize(Policy = "AdminOnly")]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
+        var movie = await _context.Movies.FindAsync(id);
+        if (movie == null)
+            return NotFound();
+
+        _context.Movies.Remove(movie);   // MovieGenre rows and reviews are deleted (cascade)
+        await _context.SaveChangesAsync();
         return RedirectToAction("List");
     }
-
 }

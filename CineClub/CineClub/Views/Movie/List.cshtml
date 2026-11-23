@@ -1,19 +1,30 @@
 @model List<CineClub.Models.Movie>
 
+@{
+    int currentPage = (int)ViewData["Page"]!;
+    int totalPages = (int)ViewData["TotalPages"]!;
+
+    // selected genres -> "&genreIds=3&genreIds=5" (tag helpers cannot repeat a key)
+    var currentGenres = ViewData["CurrentGenres"] as int[] ?? Array.Empty<int>();
+    var genreQuery = string.Concat(currentGenres.Select(id => $"&genreIds={id}"));
+}
+
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h1 class="mb-0">Movie List</h1>
-    <a asp-action="Create" asp-controller="Movie" class="btn btn-primary mb-3"> + Add New Movie</a>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" asp-controller="Movie" class="btn btn-primary">+ Add New Movie</a>
+    }
 </div>
 
 <form asp-action="List" method="get" class="mb-4">
     <div class="mb-3">
-        <input type="text" value="@ViewData["CurrentFilter"]" name="searchString" placeholder="Search by title..." class="form-control" />
+        <input type="text" value="@ViewData["CurrentSearch"]" name="searchString" placeholder="Search by title..." class="form-control" />
     </div>
     <div class="mb-3">
-        <select name="genreId" asp-items="ViewBag.Genres" class="form-select">
-            <option value="">All Genres</option>
-        </select>
+        <select name="genreIds" asp-items="ViewBag.Genres" class="form-select" multiple size="5"></select>
     </div>
+    <input type="hidden" name="sortOrder" value="@ViewData["CurrentSort"]" />
     <div class="d-flex gap-2">
         <button type="submit" class="btn btn-primary">Search</button>
         <a asp-action="List" class="btn btn-secondary">Clear</a>
@@ -24,35 +35,30 @@
     <thead>
         <tr>
             <th>
-                <a asp-action="List" asp-route-sortOrder="@ViewData["TitleSort"]"
-                asp-route-searchString="@ViewData["CurrentSearch"]"
-                asp-route-genreId="@ViewData["CurrentGenre"]">Title</a>
+                <a href="@Url.Action("List", new { sortOrder = ViewData["TitleSort"], searchString = ViewData["CurrentSearch"], page = 1 })@genreQuery">Title</a>
             </th>
             <th>
-                <a asp-action="List" asp-route-sortOrder="@ViewData["YearSort"]"
-                asp-route-searchString="@ViewData["CurrentSearch"]"
-                asp-route-genreId="@ViewData["CurrentGenre"]">Release Year</a>
+                <a href="@Url.Action("List", new { sortOrder = ViewData["YearSort"], searchString = ViewData["CurrentSearch"], page = 1 })@genreQuery">Release Year</a>
             </th>
-            <th>
-                <a asp-action="List" asp-route-sortOrder="@ViewData["GenreSort"]"
-                asp-route-searchString="@ViewData["CurrentSearch"]"
-                asp-route-genreId="@ViewData["CurrentGenre"]">Genre</a>
-            </th>
-            <th></th>
+            <th>Genres</th>
+            @if (User.IsInRole("Admin"))
+            {
+                <th></th>
+            }
         </tr>
     </thead>
     <tbody>
         @foreach (var movie in Model)
         {
             <tr>
-                <td>@movie.Title</td>
+                <td><a asp-action="Details" asp-route-id="@movie.Id">@movie.Title</a></td>
                 <td>@movie.ReleaseYear</td>
-                <td>@(movie.Genre?.Name ?? "No Genre")</td>
-                @if(User.IsInRole("Admin"))
+                <td>@string.Join(", ", movie.Genres.Select(g => g.Name))</td>
+                @if (User.IsInRole("Admin"))
                 {
                     <td>
-                        <a asp-action="Edit" asp-route-id="@movie.Id" class="btn btn-primary">Edit</a>
-                        <a asp-action="Delete" asp-route-id="@movie.Id" class="btn btn-primary">Delete</a>
+                        <a asp-action="Edit" asp-route-id="@movie.Id" class="btn btn-primary btn-sm">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@movie.Id" class="btn btn-danger btn-sm">Delete</a>
                     </td>
                 }
             </tr>
@@ -60,29 +66,18 @@
     </tbody>
 </table>
 
-
-@{
-    int currentPage = (int)ViewData["Page"];
-    int totalPages =  (int)ViewData["TotalPages"];
-}
 <nav>
     <ul class="pagination">
         <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
-            <a class="page-link" asp-action="List"
-               asp-route-page="@(currentPage - 1)"
-               asp-route-searchString="@ViewData["CurrentSearch"]"
-               asp-route-genreId="@ViewData["CurrentGenre"]"
-               asp-route-sortOrder="@ViewData["CurrentSort"]">Previous</a>
+            <a class="page-link"
+               href="@Url.Action("List", new { page = currentPage - 1, searchString = ViewData["CurrentSearch"], sortOrder = ViewData["CurrentSort"] })@genreQuery">Previous</a>
         </li>
         <li class="page-item disabled">
             <span class="page-link">Page @currentPage of @totalPages</span>
         </li>
         <li class="page-item @(currentPage >= totalPages ? "disabled" : "")">
-            <a class="page-link" asp-action="List"
-               asp-route-page="@(currentPage + 1)"
-               asp-route-searchString="@ViewData["CurrentSearch"]"
-               asp-route-genreId="@ViewData["CurrentGenre"]"
-               asp-route-sortOrder="@ViewData["CurrentSort"]">Next</a>
+            <a class="page-link"
+               href="@Url.Action("List", new { page = currentPage + 1, searchString = ViewData["CurrentSearch"], sortOrder = ViewData["CurrentSort"] })@genreQuery">Next</a>
         </li>
     </ul>
 </nav>

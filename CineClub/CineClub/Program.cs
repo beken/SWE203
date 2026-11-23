@@ -38,6 +38,14 @@ builder.Services.Configure<IdentityOptions>(options =>
 });
 
 builder.Services.AddTransient<EmailSender>();
+builder.Services.AddHttpContextAccessor();          // lets services read the current user
+builder.Services.AddScoped<UserHelperService>();    
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("AdminOnly", p => p.RequireRole("Admin"));             // role-based
+    options.AddPolicy("CriticOnly", p => p.RequireClaim("Critic", "true"));  // claim-based
+});
 
 var app = builder.Build();
 
@@ -63,5 +71,7 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
-SeedIdentityData.EnsurePopulated(app);
+SeedIdentityData.EnsurePopulated(app);   // users first
+SeedCineClubData.EnsurePopulated(app);   // then movies and reviews
+
 app.Run();

@@ -15,8 +15,9 @@ public class HomeController : Controller
     }
     public IActionResult Index()
     {
-        var movies = _context.Movies.Include(m => m.Genre)
-        .Where(m => m.ReleaseYear >= 2015).ToList();
+        var movies = _context.Movies.Include(m => m.Genres)
+        .OrderByDescending(m => m.ReleaseYear)
+        .Take(6).ToList();
         return View(movies);
     }
 

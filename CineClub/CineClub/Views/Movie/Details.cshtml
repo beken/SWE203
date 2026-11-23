@@ -1,0 +1,96 @@
+@model CineClub.Models.Movie
+
+@*
+@using System.Security.Claims
+@{
+    var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+}
+*@
+@inject CineClub.Services.UserHelperService UserHelper
+
+
+<h1>@Model.Title (@Model.ReleaseYear)</h1>
+<p class="text-muted">@string.Join(", ", Model.Genres.Select(g => g.Name))</p>
+<p>@Model.Description</p>
+
+@if (Model.Reviews.Any())
+{
+    <p><strong>Average rating:</strong> @Model.Reviews.Average(r => r.Rating).ToString("0.0") / 5
+       (@Model.Reviews.Count reviews)</p>
+}
+else
+{
+    <p>No reviews yet.</p>
+}
+
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <form asp-controller="Review" asp-action="Create" method="post" class="card card-body mb-4">
+        <input type="hidden" name="movieId" value="@Model.Id" />
+        <div class="mb-2">
+            <label class="form-label">Rating</label>
+            <select name="rating" class="form-select">
+                @for (int i = 5; i >= 1; i--)
+                {
+                    <option value="@i">@i</option>
+                }
+            </select>
+        </div>
+        <div class="mb-2">
+            <label class="form-label">Comment</label>
+            <textarea name="comment" class="form-control" maxlength="1000"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Add review</button>
+    </form>
+}
+else
+{
+    <p>
+        <a asp-controller="Account" asp-action="Login"
+           asp-route-returnUrl="@Url.Action("Details", "Movie", new { id = Model.Id })">Log in</a>
+        to write a review.
+    </p>
+}
+
+
+<h4 class="mt-4">Reviews</h4>
+@foreach (var review in Model.Reviews.OrderByDescending(r => r.ReviewDate))
+{
+    <div class="card mb-2">
+        <div class="card-body">
+            <strong>@review.Rating / 5</strong>
+            <span class="text-muted ms-2">@review.ReviewDate.ToString("dd.MM.yyyy")</span>
+            <p class="mb-1">@review.Comment</p>
+            @*<small class="text-muted">User: @review.UserId</small>*@
+            <small class="text-muted">by @await UserHelper.GetUserNameAsync(review.UserId)</small>
+
+            @*@if (review.UserId == currentUserId || User.IsInRole("Admin"))*@
+            @if (UserHelper.CanModify(review.UserId))
+            {
+                <div class="d-flex gap-2 mt-2">
+                    <a asp-controller="Review" asp-action="Edit" asp-route-id="@review.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                    <form asp-controller="Review" asp-action="Delete" asp-route-id="@review.Id" method="post"
+                        onsubmit="return confirm('Delete this review?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                </div>
+            }
+            @if (review.UpdatedDate != null)
+            {
+                <small class="text-muted">(edited @review.UpdatedDate.Value.ToString("dd.MM.yyyy"))</small>
+            }
+        </div>
+    </div>
+}
+
+<a asp-action="List" class="btn btn-secondary mt-3">Back to list</a>

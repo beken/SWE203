@@ -1,0 +1,67 @@
+@baseUrl = http://localhost:5086
+
+### Get all movies
+GET {{baseUrl}}/api/movies
+
+### Get one movie
+GET {{baseUrl}}/api/movies/5
+
+### Get a movie that does not exist (404)
+GET {{baseUrl}}/api/movies/999
+
+### Search
+GET {{baseUrl}}/api/movies/search?q=inc
+
+### Search without q (400)
+GET {{baseUrl}}/api/movies/search
+
+### Export as CSV
+GET {{baseUrl}}/api/movies/export
+
+### Create a movie (201)
+POST {{baseUrl}}/api/movies
+Content-Type: application/json
+
+{
+  "title": "Dune: Part Two",
+  "releaseYear": 2024,
+  "description": "Paul Atreides unites with the Fremen.",
+  "genreIds": [3, 4]
+}
+
+### Create a movie with invalid data (400)
+POST {{baseUrl}}/api/movies
+Content-Type: application/json
+
+{
+  "title": "",
+  "releaseYear": 1500,
+  "genreIds": []
+}
+
+### Update a movie (204)
+PUT {{baseUrl}}/api/movies/49
+Content-Type: application/json
+
+{
+  "title": "Dune: Part Two",
+  "releaseYear": 2024,
+  "description": "Updated description.",
+  "genreIds": [2, 4]
+}
+
+### Update a movie that does not exist (404)
+PUT {{baseUrl}}/api/movies/999
+Content-Type: application/json
+
+{
+  "title": "Nothing",
+  "releaseYear": 2024,
+  "genreIds": []
+}
+
+### Delete a movie (204)
+DELETE {{baseUrl}}/api/movies/49
+
+### Delete again (404)
+DELETE {{baseUrl}}/api/movies/49

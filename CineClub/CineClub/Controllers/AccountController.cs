@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Identity;
 using CineClub.ViewModels;
 using CineClub.Services;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CineClub.Controllers;
 
@@ -144,5 +145,12 @@ public class AccountController : Controller
             return Content("Email confirmed successfully! You can now login.");
 
         return BadRequest("Email confirmation failed.");
+    }
+
+    [Authorize]
+    public IActionResult Claims()
+    {
+        ViewBag.UserId = _userManager.GetUserId(User);   // reads the NameIdentifier claim
+        return View(User.Claims);
     }
 }

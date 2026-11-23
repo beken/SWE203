@@ -3,25 +3,23 @@
 <h1>Edit Movie</h1>
 
 <form asp-action="Edit" method="post">
-    <div class="form-group">
+    <div class="form-group mb-2">
         <label asp-for="Title" class="control-label"></label>
         <input asp-for="Title" class="form-control" />
         <span asp-validation-for="Title" class="text-danger"></span>
     </div>
-    <div class="form-group">
+    <div class="form-group mb-2">
         <label asp-for="ReleaseYear" class="control-label"></label>
         <input asp-for="ReleaseYear" class="form-control" />
         <span asp-validation-for="ReleaseYear" class="text-danger"></span>
     </div>
-    <div class="form-group">
-        <label asp-for="GenreId" class="control-label"></label>
-        <select asp-for="GenreId" class="form-control" 
-            asp-items="ViewBag.GenreId">
-            <option value="">Select Genre</option>
-        </select>
-        <span asp-validation-for="GenreId" class="text-danger"></span>
+    <div class="form-group mb-2">
+        <label asp-for="Description" class="control-label"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
     </div>
-    <div class="form-group">
-        <input type="submit" value="Edit" class="btn btn-primary" />
+    <div class="form-group mb-3">
+        <label class="control-label">Genres</label>
+        <select name="genreIds" asp-items="ViewBag.Genres" class="form-select" multiple size="5"></select>
     </div>
+    <input type="submit" value="Save" class="btn btn-primary" />
 </form>
