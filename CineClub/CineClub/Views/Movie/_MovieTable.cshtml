@@ -1,0 +1,61 @@
+@model List<CineClub.Models.Movie>
+
+@{
+    int currentPage = (int)ViewData["Page"]!;
+    int totalPages = (int)ViewData["TotalPages"]!;
+
+    // selected genres -> "&genreIds=3&genreIds=5" (tag helpers cannot repeat a key)
+    var currentGenres = ViewData["CurrentGenres"] as int[] ?? Array.Empty<int>();
+    var genreQuery = string.Concat(currentGenres.Select(id => $"&genreIds={id}"));
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                <a href="@Url.Action("List", new { sortOrder = ViewData["TitleSort"], searchString = ViewData["CurrentSearch"], page = 1 })@genreQuery">Title</a>
+            </th>
+            <th>
+                <a href="@Url.Action("List", new { sortOrder = ViewData["YearSort"], searchString = ViewData["CurrentSearch"], page = 1 })@genreQuery">Release Year</a>
+            </th>
+            <th>Genres</th>
+            @if (User.IsInRole("Admin"))
+            {
+                <th></th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var movie in Model)
+        {
+            <tr>
+                <td><a asp-action="Details" asp-route-id="@movie.Id">@movie.Title</a></td>
+                <td>@movie.ReleaseYear</td>
+                <td>@string.Join(", ", movie.Genres.Select(g => g.Name))</td>
+                @if (User.IsInRole("Admin"))
+                {
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@movie.Id" class="btn btn-primary btn-sm">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@movie.Id" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>
+
+<nav>
+    <ul class="pagination">
+        <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
+            <a class="page-link"
+               href="@Url.Action("List", new { page = currentPage - 1, searchString = ViewData["CurrentSearch"], sortOrder = ViewData["CurrentSort"] })@genreQuery">Previous</a>
+        </li>
+        <li class="page-item disabled">
+            <span class="page-link">Page @currentPage of @totalPages</span>
+        </li>
+        <li class="page-item @(currentPage >= totalPages ? "disabled" : "")">
+            <a class="page-link"
+               href="@Url.Action("List", new { page = currentPage + 1, searchString = ViewData["CurrentSearch"], sortOrder = ViewData["CurrentSort"] })@genreQuery">Next</a>
+        </li>
+    </ul>
+</nav>

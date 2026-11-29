@@ -56,7 +56,15 @@ public class MovieController : Controller
         ViewData["CurrentSort"] = sortOrder;
         ViewBag.Genres = new MultiSelectList(await _context.Genres.OrderBy(g => g.Name).ToListAsync(), "Id", "Name", genreIds);
 
-        return View(await query.ToListAsync());
+        //return View(await query.ToListAsync());
+
+        var movies = await query.ToListAsync();
+
+        // AJAX request -> only the table, not the whole page
+        if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+            return PartialView("_MovieTable", movies);
+
+        return View(movies);
     }
     public async Task<IActionResult> Details(int id)
     {
