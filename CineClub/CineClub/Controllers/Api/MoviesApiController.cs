@@ -2,11 +2,13 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using CineClub.Dtos;
 using CineClub.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace CineClub.Controllers.Api;
 
 [ApiController]
 [Route("api/movies")]
+[Authorize(Policy = "AdminOnly")]
 public class MoviesApiController : ControllerBase
 {
     private readonly CineClubDbContext _context;
