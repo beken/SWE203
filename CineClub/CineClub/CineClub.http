@@ -4,13 +4,13 @@
 GET {{baseUrl}}/api/movies
 
 ### Get one movie
-GET {{baseUrl}}/api/movies/5
+GET {{baseUrl}}/api/movies/50
 
 ### Get a movie that does not exist (404)
 GET {{baseUrl}}/api/movies/999
 
 ### Search
-GET {{baseUrl}}/api/movies/search?q=inc
+GET {{baseUrl}}/api/movies/search?q=ince
 
 ### Search without q (400)
 GET {{baseUrl}}/api/movies/search
@@ -40,7 +40,7 @@ Content-Type: application/json
 }
 
 ### Update a movie (204)
-PUT {{baseUrl}}/api/movies/49
+PUT {{baseUrl}}/api/movies/50
 Content-Type: application/json
 
 {

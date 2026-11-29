@@ -27,7 +27,9 @@ public class UserController : Controller
             .ToDictionaryAsync(g => g.Key, g => g.Count());
 
         // users from Identity.db
-        var users = await _userManager.Users.OrderBy(u => u.UserName).ToListAsync();
+        var users = await _userManager.Users
+                        .OrderBy(u => u.UserName)
+                        .ToListAsync();
 
         var model = new List<UserListViewModel>();
         foreach (var user in users)
