@@ -42,13 +42,19 @@
                                 <a class="nav-link text-dark" asp-controller="Review" asp-action="Critics">Critics' Corner</a>
                             </li>
                         }
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="LiveBoard" asp-action="Index">Live Board</a>
+                            </li>
+                        } 
                     </ul>      
 
                     @* Quick movie search (AJAX) *@
                     <div class="position-relative me-3">
                         <input type="search" id="searchBox" class="form-control form-control-sm" placeholder="Find a movie..." autocomplete="off" />
                         <div id="searchResults" class="list-group position-absolute w-100 shadow" style="z-index: 1000"></div>
-                    </div>              
+                    </div>             
 
                     @* Login / Logout menu *@
                     <ul class="navbar-nav ms-auto">
@@ -103,6 +109,7 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js"></script>
     <script src="~/js/quick-search.js"></script>
+    <script src="~/js/signalr/dist/browser/signalr.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

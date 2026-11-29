@@ -1,0 +1,33 @@
+<h1>Chat</h1>
+
+<ul id="messages" class="list-group mb-3"></ul>
+
+<div class="input-group">
+    <input type="text" id="messageInput" class="form-control" placeholder="Write a message..." autocomplete="off" />
+    <button id="sendButton" class="btn btn-primary">Send</button>
+</div>
+
+@section Scripts {
+<script>
+    const connection = new signalR.HubConnectionBuilder()
+        .withUrl("/liveboardhub")  // matches the route in Program.cs
+        .withAutomaticReconnect()
+        .build();
+
+    connection.on("ReceiveMessage", (user, message, time) => {
+        const li = document.createElement("li");
+        li.className = "list-group-item";
+        li.textContent = `${time}  ${user}: ${message}`;     // textContent, not innerHTML (XSS)
+        document.getElementById("messages").appendChild(li);
+    });
+
+    document.getElementById("sendButton").addEventListener("click", async () => {
+        const input = document.getElementById("messageInput");
+        if (!input.value.trim()) return;
+        await connection.invoke("SendMessage", input.value);
+        input.value = "";
+    });
+
+    connection.start().catch(err => console.error(err));
+</script>
+}

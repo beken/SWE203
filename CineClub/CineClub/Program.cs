@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using CineClub.Data;
 using CineClub.Services;
+using CineClub.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -47,6 +48,8 @@ builder.Services.AddAuthorization(options =>
     options.AddPolicy("CriticOnly", p => p.RequireClaim("Critic", "true"));  // claim-based
 });
 
+builder.Services.AddSignalR(); 
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -63,13 +66,14 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
-
 app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
+
+app.MapHub<LiveBoardHub>("/liveboardhub"); 
 
 SeedIdentityData.EnsurePopulated(app);   // users first
 SeedCineClubData.EnsurePopulated(app);   // then movies and reviews
