@@ -20,6 +20,7 @@ public class MoviesApiController : ControllerBase
 
     // GET: /api/movies 
     [HttpGet]
+    [AllowAnonymous]
     public async Task<IActionResult> GetAll()
     {
         /*
@@ -45,6 +46,7 @@ public class MoviesApiController : ControllerBase
 
     // GET: /api/movies/export   -> downloads movies.csv
     [HttpGet("export")]
+    [AllowAnonymous]
     public async Task<IActionResult> Export()
     {
         var movies = await _context.Movies
@@ -66,6 +68,7 @@ public class MoviesApiController : ControllerBase
 
     // GET: /api/movies/5
     [HttpGet("{id:int}")]
+    [AllowAnonymous]
     public async Task<IActionResult> GetById(int id)
     {
         var movie = await _context.Movies
@@ -86,6 +89,7 @@ public class MoviesApiController : ControllerBase
 
     // GET: /api/movies/search?q=inc
     [HttpGet("search")]
+    [AllowAnonymous]
     public async Task<IActionResult> Search(string? q)
     {
         if (string.IsNullOrWhiteSpace(q)) return BadRequest("q is required.");   // 400
