@@ -23,7 +23,8 @@ public class ReviewController : Controller
         _userManager = userManager;
         _signInManager = signInManager;
     }
-
+    
+    /*
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(int movieId, int rating, string? comment)
@@ -67,7 +68,7 @@ public class ReviewController : Controller
         }
 
         return RedirectToAction("Details", "Movie", new { id = movieId });
-    }
+    }*/
 
     [Authorize(Policy = "CriticOnly")]
     public async Task<IActionResult> Critics()

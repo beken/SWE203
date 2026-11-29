@@ -35,8 +35,8 @@ else
 
 @if (User.Identity?.IsAuthenticated == true)
 {
-    <form asp-controller="Review" asp-action="Create" method="post" class="card card-body mb-4">
-        <input type="hidden" name="movieId" value="@Model.Id" />
+    <form id="reviewForm" class="card card-body mb-4">
+        @Html.AntiForgeryToken()
         <div class="mb-2">
             <label class="form-label">Rating</label>
             <select name="rating" class="form-select">
@@ -50,6 +50,7 @@ else
             <label class="form-label">Comment</label>
             <textarea name="comment" class="form-control" maxlength="1000"></textarea>
         </div>
+        <div id="reviewError" class="text-danger mb-2"></div>
         <button type="submit" class="btn btn-primary">Add review</button>
     </form>
 }
@@ -64,9 +65,10 @@ else
 
 
 <h4 class="mt-4">Reviews</h4>
+<div id="reviewList">
 @foreach (var review in Model.Reviews.OrderByDescending(r => r.ReviewDate))
 {
-    <div class="card mb-2">
+     <div class="card mb-2" id="review-@review.Id">
         <div class="card-body">
             <strong>@review.Rating / 5</strong>
             <span class="text-muted ms-2">@review.ReviewDate.ToString("dd.MM.yyyy")</span>
@@ -92,5 +94,70 @@ else
         </div>
     </div>
 }
+</div>
 
 <a asp-action="List" class="btn btn-secondary mt-3">Back to list</a>
+
+
+
+@section Scripts {
+<script>
+    const reviewForm = document.getElementById("reviewForm");
+
+    if (reviewForm) {                                   // the form exists only for logged-in users
+        const token = reviewForm.querySelector('input[name="__RequestVerificationToken"]').value;
+
+        reviewForm.addEventListener("submit", async (e) => {
+            e.preventDefault();                         // stop the normal form submit
+
+            const response = await fetch("/api/movies/@Model.Id/reviews", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "RequestVerificationToken": token   // checked by [ValidateAntiForgeryToken]
+                },
+                body: JSON.stringify({
+                    rating: Number(reviewForm.rating.value),
+                    comment: reviewForm.comment.value
+                })
+            });
+
+            const errorBox = document.getElementById("reviewError");
+            errorBox.textContent = "";
+
+            if (response.ok) {                          // 201
+                addReviewCard(await response.json());
+                reviewForm.reset();
+                return;
+            }
+            if (response.status === 401) {              // not logged in (session expired)
+                window.location = "/Account/Login";
+                return;
+            }
+
+            const problem = await response.json();      // ProblemDetails
+            errorBox.textContent = problem.errors
+                ? Object.values(problem.errors).flat().join(" ")   // 400: validation errors
+                : problem.title;                                    // 404, 409
+        });
+    }
+
+    function addReviewCard(review) {
+        const id = `review-${review.id}`;
+        if (document.getElementById(id)) return;        // already on the page
+
+        const card = document.createElement("div");
+        card.id = id;
+        card.className = "card mb-2";
+        card.innerHTML = `
+            <div class="card-body">
+                <strong>${review.rating} / 5</strong>
+                <span class="text-muted ms-2">${new Date(review.reviewDate).toLocaleDateString("tr-TR")}</span>
+                <p class="mb-1"></p>
+                <small class="text-muted">by ${review.userName}</small>
+            </div>`;
+        card.querySelector("p").textContent = review.comment ?? "";   // user text -> textContent
+        document.getElementById("reviewList").prepend(card);
+    }
+</script>
+}

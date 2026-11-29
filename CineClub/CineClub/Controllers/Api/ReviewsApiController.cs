@@ -52,6 +52,7 @@ public class ReviewsApiController : ControllerBase
     // POST: /api/movies/5/reviews
     [HttpPost]
     [Authorize]                                                             // not logged in -> 401
+    [ValidateAntiForgeryToken]        
     public async Task<IActionResult> Create(int movieId, CreateReviewDto dto)
     {                                                                       // invalid dto -> 400 ([ApiController])
         if (!await _context.Movies.AnyAsync(m => m.Id == movieId))
