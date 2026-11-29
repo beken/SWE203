@@ -13,7 +13,12 @@ async function searchMovies() {
             ${m.title} (${m.releaseYear})</a>`).join("");
 }
 
-searchBox.addEventListener("input", searchMovies);
+//searchBox.addEventListener("input", searchMovies);
+let timer;
+searchBox.addEventListener("input", () => {
+    clearTimeout(timer);                     // cancel the previous wait
+    timer = setTimeout(searchMovies, 300);   // start a new 300 ms wait
+});
 
 // close the list when the user clicks somewhere else
 document.addEventListener("click", e => {
