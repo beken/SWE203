@@ -65,3 +65,20 @@ DELETE {{baseUrl}}/api/movies/49
 
 ### Delete again (404)
 DELETE {{baseUrl}}/api/movies/49
+
+
+
+### Reviews of a movie (200)
+GET {{baseUrl}}/api/movies/1/reviews
+
+### Reviews of a movie that does not exist (404)
+GET {{baseUrl}}/api/movies/999/reviews
+
+### Add a review without login (401)
+POST {{baseUrl}}/api/movies/1/reviews
+Content-Type: application/json
+
+{
+  "rating": 5,
+  "comment": "Great movie"
+}
