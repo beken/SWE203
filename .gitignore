@@ -5,3 +5,5 @@
 .Trashes
 bin/
 obj/
+*.db-shm
+*.db-wal
