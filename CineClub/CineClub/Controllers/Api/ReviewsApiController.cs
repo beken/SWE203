@@ -6,6 +6,8 @@ using Microsoft.EntityFrameworkCore;
 using CineClub.Dtos;
 using CineClub.Models;
 using CineClub.Services;
+using Microsoft.AspNetCore.SignalR;
+using CineClub.Hubs;
 
 namespace CineClub.Controllers.Api;
 
@@ -18,16 +20,17 @@ public class ReviewsApiController : ControllerBase
     private readonly SignInManager<IdentityUser> _signInManager;
     private readonly UserHelperService _userHelper;
     private readonly ILogger<ReviewsApiController> _logger;
-
+    private readonly IHubContext<ReviewsHub> _reviewsHub;
     public ReviewsApiController(CineClubDbContext context, UserManager<IdentityUser> userManager,
                                 SignInManager<IdentityUser> signInManager, UserHelperService userHelper,
-                                ILogger<ReviewsApiController> logger)
+                                ILogger<ReviewsApiController> logger, IHubContext<ReviewsHub> reviewsHub)
     {
         _context = context;
         _userManager = userManager;
         _signInManager = signInManager;
         _userHelper = userHelper;
         _logger = logger;
+        _reviewsHub = reviewsHub;
     }
 
     // GET: /api/movies/5/reviews
@@ -92,6 +95,12 @@ public class ReviewsApiController : ControllerBase
         }
 
         var result = await ToDtoAsync(review);
+
+
+        // send the new review to everyone watching this movie
+        await _reviewsHub.Clients.Group($"movie-{movieId}").SendAsync("ReceiveReview", result);
+
+
         return CreatedAtAction(nameof(GetAll), new { movieId }, result);    // 201
     }
 

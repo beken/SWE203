@@ -74,6 +74,7 @@ app.MapControllerRoute(
     .WithStaticAssets();
 
 app.MapHub<LiveBoardHub>("/liveboardhub"); 
+app.MapHub<ReviewsHub>("/reviewsHub");
 
 SeedIdentityData.EnsurePopulated(app);   // users first
 SeedCineClubData.EnsurePopulated(app);   // then movies and reviews

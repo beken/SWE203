@@ -159,5 +159,15 @@ else
         card.querySelector("p").textContent = review.comment ?? "";   // user text -> textContent
         document.getElementById("reviewList").prepend(card);
     }
+
+    // live reviews: join this movie's group and listen
+    const reviewsConnection = new signalR.HubConnectionBuilder()
+        .withUrl("/reviewsHub?movieId=@Model.Id")
+        .withAutomaticReconnect()
+        .build();
+
+    reviewsConnection.on("ReceiveReview", review => addReviewCard(review));
+
+    reviewsConnection.start().catch(err => console.error(err));
 </script>
 }
