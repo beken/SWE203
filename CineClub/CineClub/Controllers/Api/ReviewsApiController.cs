@@ -21,9 +21,11 @@ public class ReviewsApiController : ControllerBase
     private readonly UserHelperService _userHelper;
     private readonly ILogger<ReviewsApiController> _logger;
     private readonly IHubContext<ReviewsHub> _reviewsHub;
+    private readonly IHubContext<NotificationHub> _notifications;
     public ReviewsApiController(CineClubDbContext context, UserManager<IdentityUser> userManager,
                                 SignInManager<IdentityUser> signInManager, UserHelperService userHelper,
-                                ILogger<ReviewsApiController> logger, IHubContext<ReviewsHub> reviewsHub)
+                                ILogger<ReviewsApiController> logger, IHubContext<ReviewsHub> reviewsHub,
+                                IHubContext<NotificationHub> notifications)
     {
         _context = context;
         _userManager = userManager;
@@ -31,6 +33,7 @@ public class ReviewsApiController : ControllerBase
         _userHelper = userHelper;
         _logger = logger;
         _reviewsHub = reviewsHub;
+        _notifications = notifications;
     }
 
     // GET: /api/movies/5/reviews
@@ -99,6 +102,23 @@ public class ReviewsApiController : ControllerBase
 
         // send the new review to everyone watching this movie
         await _reviewsHub.Clients.Group($"movie-{movieId}").SendAsync("ReceiveReview", result);
+
+
+        // notify the other users who reviewed this movie
+        var otherUserIds = await _context.Reviews
+            .Where(r => r.MovieId == movieId && r.UserId != userId)
+            .Select(r => r.UserId!)
+            .ToListAsync();
+
+        var movieTitle = await _context.Movies
+            .Where(m => m.Id == movieId)
+            .Select(m => m.Title)
+            .FirstAsync();
+
+        await _notifications.Clients.Users(otherUserIds).SendAsync("Notify",
+            $"{User.Identity!.Name} also reviewed {movieTitle}",
+            $"/Movie/Details/{movieId}");
+
 
 
         return CreatedAtAction(nameof(GetAll), new { movieId }, result);    // 201

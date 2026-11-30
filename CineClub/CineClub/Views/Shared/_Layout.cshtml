@@ -100,16 +100,24 @@
         </main>
     </div>
 
+
     <footer class="border-top footer text-muted">
         <div class="container">
             &copy; 2026 - CineClub
         </div>
     </footer>
+
+    <div id="notifications" class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080"></div>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js"></script>
     <script src="~/js/quick-search.js"></script>
     <script src="~/js/signalr/dist/browser/signalr.js"></script>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <script src="~/js/notifications.js"></script>
+    }
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

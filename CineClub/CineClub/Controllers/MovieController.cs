@@ -3,16 +3,20 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using CineClub.Models;
+using Microsoft.AspNetCore.SignalR;
+using CineClub.Hubs;
 
 namespace CineClub.Controllers;
 
 public class MovieController : Controller
 {
     private readonly CineClubDbContext _context;
+    private readonly IHubContext<NotificationHub> _notifications;
 
-    public MovieController(CineClubDbContext context)
+    public MovieController(CineClubDbContext context, IHubContext<NotificationHub> notifications)
     {
         _context = context;
+        _notifications = notifications;
     }
 
     public IActionResult Index()
@@ -93,6 +97,12 @@ public class MovieController : Controller
 
         _context.Movies.Add(movie);
         await _context.SaveChangesAsync();
+
+        // notify all logged-in users
+        await _notifications.Clients.All.SendAsync("Notify",
+                                                    $"New movie: {movie.Title}",
+                                                    Url.Action("Details", "Movie", new { id = movie.Id }));
+
         return RedirectToAction("List");
     }
 
