@@ -10,6 +10,7 @@
 
 
 <h1>@Model.Title (@Model.ReleaseYear)</h1>
+<p><span id="viewerCount" class="badge bg-success"></span></p>
 <p class="text-muted">@string.Join(", ", Model.Genres.Select(g => g.Name))</p>
 <p>@Model.Description</p>
 
@@ -166,7 +167,11 @@ else
         .withAutomaticReconnect()
         .build();
 
-    reviewsConnection.on("ReceiveReview", review => addReviewCard(review));
+    //reviewsConnection.on("ReceiveReview", review => addReviewCard(review));
+    
+    reviewsConnection.on("ViewerCount", count => {
+        document.getElementById("viewerCount").textContent = `${count} watching`;
+    });
 
     reviewsConnection.start().catch(err => console.error(err));
 </script>

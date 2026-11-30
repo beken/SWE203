@@ -41,6 +41,7 @@ builder.Services.Configure<IdentityOptions>(options =>
 builder.Services.AddTransient<EmailSender>();
 builder.Services.AddHttpContextAccessor();          // lets services read the current user
 builder.Services.AddScoped<UserHelperService>();    
+builder.Services.AddSingleton<ViewerCounter>();
 
 builder.Services.AddAuthorization(options =>
 {
