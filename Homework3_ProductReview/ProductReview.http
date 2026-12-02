@@ -1,0 +1,82 @@
+# Sample requests for testing the API.
+# Visual Studio and Rider can run them directly (click "Send request" / the run icon);
+# in VS Code install the "REST Client" extension.
+# Start the application first, and change the port below to the one shown in
+# the terminal when you run "dotnet run".
+# The expected status code is written in each title. You can also add your own requests.
+@host = http://localhost:5022
+
+### Feature 1 - Add a review (expected: 201)
+POST {{host}}/api/reviews
+Content-Type: application/json
+
+{
+  "productId": 8,
+  "visitorName": "Test User",
+  "rating": 5,
+  "text": "Bright and easy to use."
+}
+
+### Feature 1 - Invalid rating (expected: 400)
+POST {{host}}/api/reviews
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "visitorName": "Test User",
+  "rating": 7,
+  "text": "Rating is out of range."
+}
+
+### Feature 1 - Product does not exist (expected: 404)
+POST {{host}}/api/reviews
+Content-Type: application/json
+
+{
+  "productId": 999,
+  "visitorName": "Test User",
+  "rating": 4,
+  "text": "No such product."
+}
+
+### Feature 2 - Edit a review (expected: 200)
+PUT {{host}}/api/reviews/1
+Content-Type: application/json
+
+{
+  "rating": 3,
+  "text": "Updated review text."
+}
+
+### Feature 2 - Review does not exist (expected: 404)
+PUT {{host}}/api/reviews/999
+Content-Type: application/json
+
+{
+  "rating": 3,
+  "text": "Updated review text."
+}
+
+### Feature 3 - Top-rated products
+GET {{host}}/api/products/top-rated
+
+### Feature 4 - Reviews of a product
+GET {{host}}/api/reviews/product/2
+
+### Feature 4 - Product does not exist (expected: 404)
+GET {{host}}/api/reviews/product/999
+
+### Feature 5 - All products, sorted by name
+GET {{host}}/api/products
+
+### Feature 5 - Filter by category and minimum rating, sort by price (descending)
+GET {{host}}/api/products?category=Electronics&minRating=3&sortBy=price&order=desc
+
+### Feature 5 - Sort by average rating
+GET {{host}}/api/products?sortBy=rating&order=desc
+
+### Feature 5 - Invalid minRating (expected: 400)
+GET {{host}}/api/products?minRating=9
+
+### Feature 5 - Unknown sortBy (expected: 400)
+GET {{host}}/api/products?sortBy=color

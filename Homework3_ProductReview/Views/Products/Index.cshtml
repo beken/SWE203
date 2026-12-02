@@ -1,0 +1,35 @@
+@* Product list page. Rendered on the server by ProductsController.Index.
+   The model is a list of view models with the average rating and review count. *@
+@model List<ProductReview.Models.ProductListItemViewModel>
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h1>Products</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price (TL)</th>
+            <th>Average rating</th>
+            <th>Reviews</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td>@p.Category</td>
+                <td>@p.Price.ToString("N2")</td>
+                @* "-" is shown for products without reviews *@
+                <td>@(p.AverageRating.HasValue ? p.AverageRating.Value.ToString("0.00") : "-")</td>
+                <td>@p.ReviewCount</td>
+                <td><a asp-action="Details" asp-route-id="@p.Id">Details</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

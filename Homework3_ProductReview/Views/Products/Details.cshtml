@@ -1,0 +1,68 @@
+@* Product detail page. Rendered on the server by ProductsController.Details.
+   The model is the Product entity with its Reviews already loaded (Include). *@
+@model ProductReview.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<h1>@Model.Name</h1>
+<p class="text-muted">@Model.Category · @Model.Price.ToString("N2") TL</p>
+<p>@Model.Description</p>
+
+<h3>Reviews</h3>
+@if (!Model.Reviews.Any())
+{
+    <p>No reviews yet.</p>
+}
+else
+{
+    <ul class="list-group mb-4">
+        @foreach (var r in Model.Reviews)
+        {
+            <li class="list-group-item">
+                <strong>@r.VisitorName</strong> - @r.Rating / 5
+                <small class="text-muted">(@r.CreatedAt.ToString("dd.MM.yyyy HH:mm"))</small>
+                <div>@r.Text</div>
+            </li>
+        }
+    </ul>
+}
+
+<h3>Write a review</h3>
+@* Review form.
+   The form has no action/method: it is NOT posted to an MVC action.
+   wwwroot/js/review-form.js catches the submit event, reads the fields by
+   their id and sends them as JSON to POST /api/reviews (Feature 1) with fetch.
+   It works once you implement that endpoint. *@
+<form id="review-form" class="mb-3" style="max-width: 500px;">
+    <input type="hidden" id="productId" value="@Model.Id" />
+    <div class="mb-2">
+        <label for="visitorName" class="form-label">Your name</label>
+        <input type="text" id="visitorName" class="form-control" />
+    </div>
+    <div class="mb-2">
+        <label for="rating" class="form-label">Rating</label>
+        <select id="rating" class="form-select">
+            <option value="5">5</option>
+            <option value="4">4</option>
+            <option value="3">3</option>
+            <option value="2">2</option>
+            <option value="1">1</option>
+        </select>
+    </div>
+    <div class="mb-2">
+        <label for="text" class="form-label">Review</label>
+        <textarea id="text" class="form-control" rows="3"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Send review</button>
+</form>
+@* review-form.js writes the result of the request (success / HTTP error) here. *@
+<div id="review-result"></div>
+
+<p><a asp-action="Index">Back to products</a></p>
+
+@* Page-specific script. It is placed where _Layout.cshtml calls
+   RenderSectionAsync("Scripts"), after the other scripts. *@
+@section Scripts {
+    <script src="~/js/review-form.js" asp-append-version="true"></script>
+}
