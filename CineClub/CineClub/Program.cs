@@ -4,6 +4,7 @@ using CineClub.Data;
 using CineClub.Services;
 using CineClub.Middleware;
 using CineClub.Hubs;
+using CineClub.Filters;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,7 +13,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Host.UseSerilog((context, config) => config.ReadFrom.Configuration(context.Configuration));
 
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+// Global filter: ActivityLogFilter runs around every controller action (MVC pages and API)
+builder.Services.AddControllersWithViews(options =>
+{
+    options.Filters.Add<ActivityLogFilter>();
+});
 
 builder.Services.AddDbContext<CineClubDbContext>(options =>
     options.UseSqlite(
