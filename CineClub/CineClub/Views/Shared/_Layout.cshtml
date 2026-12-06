@@ -29,19 +29,6 @@
                          <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Genre" asp-action="Index">Genres</a>
                         </li>
-                         @* User menu, only admin can access *@
-                        @if (User.IsInRole("Admin"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="User" asp-action="Index">Users</a>
-                            </li>
-                        }
-                        @if (User.HasClaim("Critic", "true"))
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Review" asp-action="Critics">Critics' Corner</a>
-                            </li>
-                        }
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
@@ -60,23 +47,31 @@
                     <ul class="navbar-nav ms-auto">
                         @if (User.Identity?.IsAuthenticated == true)
                         {
-                            <li class="nav-item">
-                                @*<span class="nav-link">Hello, @User.Identity.Name!</span>*@
-                                @*<a class="nav-link" asp-controller="Account" asp-action="Claims">Hello, @User.Identity.Name!</a>*@
-
-                                <a class="nav-link" asp-controller="Account" asp-action="Claims">
-                                    Hello, @User.Identity.Name!
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    @User.Identity.Name
                                     @if (User.HasClaim("Critic", "true"))
                                     {
                                         <span class="badge bg-warning text-dark">Critic</span>
                                     }
                                 </a>
-
-                            </li>
-                            <li class="nav-item">
-                                <form asp-controller="Account" asp-action="Logout" method="post">
-                                    <button type="submit" class="btn btn-link nav-link">Logout</button>
-                                </form>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" asp-controller="Account" asp-action="Claims">My claims</a></li>
+                                    @if (User.HasClaim("Critic", "true"))
+                                    {
+                                        <li><a class="dropdown-item" asp-controller="Review" asp-action="Critics">Critics' Corner</a></li>
+                                    }
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <li><a class="dropdown-item" asp-controller="User" asp-action="Index">Users</a></li>
+                                    }
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li>
+                                        <form asp-controller="Account" asp-action="Logout" method="post">
+                                            <button type="submit" class="dropdown-item">Logout</button>
+                                        </form>
+                                    </li>
+                                </ul>
                             </li>
                         }
                         else
