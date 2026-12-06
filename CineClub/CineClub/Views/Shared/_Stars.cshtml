@@ -1,0 +1,6 @@
+@model double
+@{
+    int full = (int)Math.Round(Model);       // 4.2 -> 4 stars
+}
+<span class="text-warning" title="@Model.ToString("0.0") / 5">@(new string('★', full))@(new string('☆', 5 - full))</span>
+<small class="text-muted ms-1">@Model.ToString("0.0")</small>

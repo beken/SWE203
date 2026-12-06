@@ -16,8 +16,10 @@
 
 @if (Model.Reviews.Any())
 {
-    <p><strong>Average rating:</strong> @Model.Reviews.Average(r => r.Rating).ToString("0.0") / 5
-       (@Model.Reviews.Count reviews)</p>
+    <p>
+        <partial name="_Stars" model="Model.Reviews.Average(r => r.Rating)" />
+        <span class="text-muted">(@Model.Reviews.Count reviews)</span>
+    </p>
 }
 else
 {

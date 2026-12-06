@@ -24,6 +24,14 @@
                     <p class="card-text">
                         Genres: @string.Join(", ", movie.Genres.Select(g => g.Name))
                     </p>
+                    @if (movie.Reviews.Any())
+                    {
+                        <partial name="_Stars" model="movie.Reviews.Average(r => r.Rating)" />
+                    }
+                    else
+                    {
+                        <small class="text-muted">No reviews yet</small>
+                    }
                 </div>
             </div>
         </div>

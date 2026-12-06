@@ -15,9 +15,11 @@ public class HomeController : Controller
     }
     public IActionResult Index()
     {
-        var movies = _context.Movies.Include(m => m.Genres)
-        .OrderByDescending(m => m.ReleaseYear)
-        .Take(6).ToList();
+        var movies = _context.Movies
+            .Include(m => m.Genres)
+            .Include(m => m.Reviews)                 // for the average rating
+            .OrderByDescending(m => m.ReleaseYear)
+            .Take(6).ToList();
         return View(movies);
     }
 
