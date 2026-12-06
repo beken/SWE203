@@ -1,0 +1,24 @@
+@model int
+@{
+    ViewData["Title"] = $"Error {Model}";
+
+    var message = Model switch
+    {
+        404 => "We couldn't find the page you are looking for.",
+        403 => "You don't have permission to see this page.",
+        _   => "The request could not be completed."
+    };
+}
+
+<div class="text-center py-5">
+    <h1 class="display-1">@Model</h1>
+    <p class="lead">@message</p>
+
+    @if (ViewData["OriginalPath"] is string path)
+    {
+        <p class="text-muted"><code>@path</code></p>
+    }
+
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Back to home</a>
+    <a asp-controller="Movie" asp-action="List" class="btn btn-outline-secondary">Browse movies</a>
+</div>
