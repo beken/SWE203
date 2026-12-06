@@ -1,0 +1,20 @@
+@model CineClub.Models.Genre
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<h1>@Model.Name</h1>
+<p class="text-muted">@Model.Movies.Count movie(s) in this genre</p>
+
+<div class="list-group">
+    @foreach (var movie in Model.Movies.OrderByDescending(m => m.ReleaseYear))
+    {
+        <a asp-controller="Movie" asp-action="Details"
+           asp-route-id="@movie.Id" asp-route-slug="@SlugHelper.ToSlug(movie.Title)"
+           class="list-group-item list-group-item-action">
+            @movie.Title (@movie.ReleaseYear)
+        </a>
+    }
+</div>
+
+<a asp-action="List" class="btn btn-secondary mt-3">All genres</a>

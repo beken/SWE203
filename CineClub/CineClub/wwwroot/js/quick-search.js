@@ -9,7 +9,7 @@ async function searchMovies() {
     const movies = await response.json();
 
     results.innerHTML = movies.map(m =>
-        `<a href="/Movie/Details/${m.id}" class="list-group-item list-group-item-action">
+        `<a href="/movies/${m.id}" class="list-group-item list-group-item-action">
             ${m.title} (${m.releaseYear})</a>`).join("");
 }
 

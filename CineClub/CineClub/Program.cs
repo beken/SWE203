@@ -77,6 +77,13 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 
+// Conventional route for genre pages: /genre/Drama -> GenreController.Movies(name: "Drama")
+// It must come before "default", because routes are tried in this order
+app.MapControllerRoute(
+    name: "genre",
+    pattern: "genre/{name}",
+    defaults: new { controller = "Genre", action = "Movies" });
+
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}")

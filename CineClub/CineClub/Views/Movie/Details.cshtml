@@ -11,7 +11,7 @@
 
 <h1>@Model.Title (@Model.ReleaseYear)</h1>
 <p><span id="viewerCount" class="badge bg-success"></span></p>
-<p class="text-muted">@string.Join(", ", Model.Genres.Select(g => g.Name))</p>
+<p class="text-muted"><partial name="_GenreLinks" model="Model.Genres" /></p>
 <p>@Model.Description</p>
 
 @if (Model.Reviews.Any())

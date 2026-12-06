@@ -8,6 +8,7 @@ using CineClub.Models;
 using CineClub.Services;
 using Microsoft.AspNetCore.SignalR;
 using CineClub.Hubs;
+using CineClub.Helpers;
 
 namespace CineClub.Controllers.Api;
 
@@ -117,7 +118,7 @@ public class ReviewsApiController : ControllerBase
 
         await _notifications.Clients.Users(otherUserIds).SendAsync("Notify",
             $"{User.Identity!.Name} also reviewed {movieTitle}",
-            $"/Movie/Details/{movieId}");
+            Url.Action("Details", "Movie", new { id = movieId, slug = SlugHelper.ToSlug(movieTitle) }));
 
 
 

@@ -19,7 +19,7 @@
         @foreach (var genre in Model)
         {
             <tr>
-                <td>@genre.Name</td>
+                <td><a asp-action="Movies" asp-route-name="@genre.Name">@genre.Name</a></td>
                 @if(User.IsInRole("Admin"))
                 { 
                     <td>

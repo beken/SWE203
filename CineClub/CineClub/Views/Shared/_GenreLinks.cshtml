@@ -1,0 +1,10 @@
+@model IEnumerable<CineClub.Models.Genre>
+
+@* Each genre links to its own page: /genre/Drama *@
+@{
+    var genres = Model.ToList();
+}
+@for (int i = 0; i < genres.Count; i++)
+{
+    <a asp-controller="Genre" asp-action="Movies" asp-route-name="@genres[i].Name">@genres[i].Name</a>@(i < genres.Count - 1 ? ", " : "")
+}

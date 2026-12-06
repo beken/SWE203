@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using CineClub.Models;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
 
 namespace CineClub.Controllers;
 
@@ -29,6 +30,18 @@ public class GenreController:Controller
         var genres = _context.Genres.ToList();
 
         return View(genres);
+    }
+
+    // Reached through the conventional route "genre/{name}" in Program.cs: /genre/Drama
+    [AllowAnonymous]
+    public IActionResult Movies(string name)
+    {
+        var genre = _context.Genres
+            .Include(g => g.Movies)
+            .FirstOrDefault(g => g.Name == name);
+
+        if (genre == null) return NotFound();
+        return View(genre);
     }
 
     [ActionName("Delete")]

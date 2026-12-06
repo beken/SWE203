@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using CineClub.Models;
 using Microsoft.AspNetCore.SignalR;
 using CineClub.Hubs;
+using CineClub.Helpers;
 
 namespace CineClub.Controllers;
 
@@ -70,7 +71,11 @@ public class MovieController : Controller
 
         return View(movies);
     }
-    public async Task<IActionResult> Details(int id)
+    // Attribute route: /movies/5/the-matrix
+    // {id:int} is a route constraint: /movies/abc does not match this route at all
+    // {slug?} is optional and only makes the URL readable; the id finds the movie
+    [HttpGet("movies/{id:int}/{slug?}")]
+    public async Task<IActionResult> Details(int id, string? slug)
     {
         var movie = await _context.Movies
             .Include(m => m.Genres)
@@ -78,6 +83,12 @@ public class MovieController : Controller
             .FirstOrDefaultAsync(m => m.Id == id);
 
         if (movie == null) return NotFound();
+
+        // one canonical URL per movie: a missing or wrong slug redirects to the correct one (301)
+        var expectedSlug = SlugHelper.ToSlug(movie.Title);
+        if (slug != expectedSlug)
+            return RedirectToActionPermanent(nameof(Details), new { id, slug = expectedSlug });
+
         return View(movie);
     }
 
@@ -101,7 +112,7 @@ public class MovieController : Controller
         // notify all logged-in users
         await _notifications.Clients.All.SendAsync("Notify",
                                                     $"New movie: {movie.Title}",
-                                                    Url.Action("Details", "Movie", new { id = movie.Id }));
+                                                    Url.Action("Details", "Movie", new { id = movie.Id, slug = SlugHelper.ToSlug(movie.Title) }));
 
         return RedirectToAction("List");
     }
