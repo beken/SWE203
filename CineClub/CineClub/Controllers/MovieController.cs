@@ -85,7 +85,7 @@ public class MovieController : Controller
         if (movie == null) return NotFound();
 
         // one canonical URL per movie: a missing or wrong slug redirects to the correct one (301)
-        var expectedSlug = SlugHelper.ToSlug(movie.Title);
+        var expectedSlug = SlugHelper.ToSlug(movie.Title, movie.ReleaseYear);
         if (slug != expectedSlug)
             return RedirectToActionPermanent(nameof(Details), new { id, slug = expectedSlug });
 
@@ -112,7 +112,7 @@ public class MovieController : Controller
         // notify all logged-in users
         await _notifications.Clients.All.SendAsync("Notify",
                                                     $"New movie: {movie.Title}",
-                                                    Url.Action("Details", "Movie", new { id = movie.Id, slug = SlugHelper.ToSlug(movie.Title) }));
+                                                    Url.Action("Details", "Movie", new { id = movie.Id, slug = SlugHelper.ToSlug(movie.Title, movie.ReleaseYear) }));
 
         return RedirectToAction("List");
     }

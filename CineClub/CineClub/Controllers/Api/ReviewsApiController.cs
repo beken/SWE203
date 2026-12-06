@@ -111,14 +111,14 @@ public class ReviewsApiController : ControllerBase
             .Select(r => r.UserId!)
             .ToListAsync();
 
-        var movieTitle = await _context.Movies
+        var movie = await _context.Movies
             .Where(m => m.Id == movieId)
-            .Select(m => m.Title)
+            .Select(m => new { m.Title, m.ReleaseYear })
             .FirstAsync();
 
         await _notifications.Clients.Users(otherUserIds).SendAsync("Notify",
-            $"{User.Identity!.Name} also reviewed {movieTitle}",
-            Url.Action("Details", "Movie", new { id = movieId, slug = SlugHelper.ToSlug(movieTitle) }));
+            $"{User.Identity!.Name} also reviewed {movie.Title}",
+            Url.Action("Details", "Movie", new { id = movieId, slug = SlugHelper.ToSlug(movie.Title, movie.ReleaseYear) }));
 
 
 

@@ -10,7 +10,7 @@
     @foreach (var movie in Model.Movies.OrderByDescending(m => m.ReleaseYear))
     {
         <a asp-controller="Movie" asp-action="Details"
-           asp-route-id="@movie.Id" asp-route-slug="@SlugHelper.ToSlug(movie.Title)"
+           asp-route-id="@movie.Id" asp-route-slug="@SlugHelper.ToSlug(movie.Title, movie.ReleaseYear)"
            class="list-group-item list-group-item-action">
             @movie.Title (@movie.ReleaseYear)
         </a>

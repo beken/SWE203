@@ -29,7 +29,7 @@
         @foreach (var movie in Model)
         {
             <tr>
-                <td><a asp-action="Details" asp-route-id="@movie.Id" asp-route-slug="@SlugHelper.ToSlug(movie.Title)">@movie.Title</a></td>
+                <td><a asp-action="Details" asp-route-id="@movie.Id" asp-route-slug="@SlugHelper.ToSlug(movie.Title, movie.ReleaseYear)">@movie.Title</a></td>
                 <td>@movie.ReleaseYear</td>
                 <td><partial name="_GenreLinks" model="movie.Genres" /></td>
                 @if (User.IsInRole("Admin"))

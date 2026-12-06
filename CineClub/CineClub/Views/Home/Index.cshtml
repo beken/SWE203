@@ -15,7 +15,7 @@
                 <div class="card-body">
                     @*<h5 class="card-title">@movie.Title</h5>*@
                     <h5 class="card-title">
-                        <a asp-controller="Movie" asp-action="Details" asp-route-id="@movie.Id" asp-route-slug="@SlugHelper.ToSlug(movie.Title)"
+                        <a asp-controller="Movie" asp-action="Details" asp-route-id="@movie.Id" asp-route-slug="@SlugHelper.ToSlug(movie.Title, movie.ReleaseYear)"
                         class="stretched-link text-decoration-none text-dark">@movie.Title</a>
                     </h5>
                     <p class="card-text">
