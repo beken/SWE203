@@ -4,8 +4,12 @@ using CineClub.Data;
 using CineClub.Services;
 using CineClub.Middleware;
 using CineClub.Hubs;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Serilog replaces the built-in logger. Its settings (levels, console, daily log files) come from the "Serilog" section in appsettings.json
+builder.Host.UseSerilog((context, config) => config.ReadFrom.Configuration(context.Configuration));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
