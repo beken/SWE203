@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using CineClub.Data;
 using CineClub.Services;
+using CineClub.Middleware;
 using CineClub.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -52,6 +53,9 @@ builder.Services.AddAuthorization(options =>
 builder.Services.AddSignalR(); 
 
 var app = builder.Build();
+
+// First in the pipeline: every request passes through it, and it runs last on the way back (final status code, total time)
+app.UseMiddleware<RequestLoggingMiddleware>();
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
