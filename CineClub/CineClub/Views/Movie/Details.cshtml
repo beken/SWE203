@@ -167,7 +167,7 @@ else
         .withAutomaticReconnect()
         .build();
 
-    //reviewsConnection.on("ReceiveReview", review => addReviewCard(review));
+    reviewsConnection.on("ReceiveReview", review => addReviewCard(review));
     
     reviewsConnection.on("ViewerCount", count => {
         document.getElementById("viewerCount").textContent = `${count} watching`;
