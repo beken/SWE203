@@ -3,13 +3,14 @@ using System.Text;
 
 namespace CineClub.Helpers;
 
-// Turns a title into a URL-friendly "slug": "The Matrix (1999)" -> "the-matrix-1999"
+// Turns a text into a URL-friendly "slug": "Amélie" -> "amelie", "Işık" -> "isik"
 public static class SlugHelper
 {
     public static string ToSlug(string text)
     {
-        // split letters from their accents (é -> e + ´) so we can drop the accents
-        var normalized = text.ToLowerInvariant().Normalize(NormalizationForm.FormD);
+        // Turkish dotless ı has no accent to drop, so it is replaced by hand
+        // split letters from their accents (é -> e + ´, ş -> s + ¸) so we can drop the accents
+        var normalized = text.ToLowerInvariant().Replace('ı', 'i').Normalize(NormalizationForm.FormD);
 
         var sb = new StringBuilder();
         foreach (var c in normalized)
